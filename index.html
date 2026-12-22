@@ -161,22 +161,44 @@ const intervalo = p => p === 1 ? "100%" : p >= .95 ? "95% - 99%" : p >= .90 ? "9
 // ----------------------------------------------------------------- Controles
 const estado = {subgerencia: new Set(), proceso: new Set(), eje: new Set(), promesa: new Set(), ePromesa: new Set()};
 
+// Clic: selección única (otro clic sobre la única opción activa la quita).
+// Ctrl + clic (Cmd en Mac): agrega o quita la opción sin tocar las demás.
+function seleccionar(conjunto, o, e) {
+  if (e.ctrlKey || e.metaKey) { conjunto.has(o) ? conjunto.delete(o) : conjunto.add(o); return; }
+  const solo = conjunto.size === 1 && conjunto.has(o);
+  conjunto.clear();
+  if (!solo) conjunto.add(o);
+}
 function botones(contenedor, opciones, conjunto, alCambiar) {
   contenedor.innerHTML = "";
+  const todos = [];
   for (const o of opciones) {
     const b = document.createElement("button");
     b.type = "button"; b.textContent = o; b.setAttribute("aria-pressed", conjunto.has(o));
-    b.onclick = () => { conjunto.has(o) ? conjunto.delete(o) : conjunto.add(o); b.setAttribute("aria-pressed", conjunto.has(o)); alCambiar(); };
-    contenedor.append(b);
+    b.title = "Ctrl + clic para seleccionar varios";
+    b.onclick = e => {
+      seleccionar(conjunto, o, e);
+      todos.forEach(([x, btn]) => btn.setAttribute("aria-pressed", conjunto.has(x)));
+      alCambiar();
+    };
+    todos.push([o, b]); contenedor.append(b);
   }
 }
 function casillas(contenedor, opciones, conjunto) {
   contenedor.innerHTML = "";
+  const todos = [];
   for (const o of opciones) {
     const l = document.createElement("label"), c = document.createElement("input");
     c.type = "checkbox"; c.checked = conjunto.has(o);
-    c.onchange = () => { c.checked ? conjunto.add(o) : conjunto.delete(o); pintarSumerce(); };
-    l.append(c, o); contenedor.append(l);
+    l.title = "Ctrl + clic para seleccionar varios";
+    l.onclick = e => {
+      e.preventDefault();
+      seleccionar(conjunto, o, e);
+      // Tras preventDefault el navegador restaura la casilla al terminar el evento: actualizar después.
+      setTimeout(() => todos.forEach(([x, cb]) => cb.checked = conjunto.has(x)));
+      pintarSumerce();
+    };
+    todos.push([o, c]); l.append(c, o); contenedor.append(l);
   }
 }
 
