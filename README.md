@@ -5,6 +5,7 @@ cada trimestre van en un archivo aparte dentro de `datos/`.
 
 | Trimestre | Archivo | Enlace |
 |---|---|---|
+| II 2026 | `datos/2026-T2.json` | https://calidadhusrt.github.io/sumerce/?t=2026-T2 |
 | III 2026 | `datos/2026-T3.json` | https://calidadhusrt.github.io/sumerce/?t=2026-T3 |
 
 Sin `?t=`, el enlace https://calidadhusrt.github.io/sumerce/ muestra el trimestre más reciente.
@@ -22,6 +23,12 @@ Sin `?t=`, el enlace https://calidadhusrt.github.io/sumerce/ muestra el trimestr
 5. Agrega la fila a la tabla de arriba.
 
 Los trimestres anteriores no cambian: cada uno conserva su archivo.
+
+## Regla especial del II Trimestre 2026
+Su Power Query quitaba los indicadores sin meta en abril antes de calcular todo. Para
+reproducir esas cifras, `2026-T2.json` se generó marcando en `preparar.html` la opción
+"Quitar del todo los indicadores sin meta en el primer mes". Para los demás trimestres,
+déjala sin marcar.
 
 ## Iframe para Almera (uno por página de trimestre)
 ```html
