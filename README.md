@@ -5,6 +5,7 @@ cada trimestre van en un archivo aparte dentro de `datos/`.
 
 | Trimestre | Archivo | Enlace |
 |---|---|---|
+| IV 2025 | `datos/2025-T4.json` | https://calidadhusrt.github.io/sumerce/?t=2025-T4 |
 | I 2026 | `datos/2026-T1.json` | https://calidadhusrt.github.io/sumerce/?t=2026-T1 |
 | II 2026 | `datos/2026-T2.json` | https://calidadhusrt.github.io/sumerce/?t=2026-T2 |
 | III 2026 | `datos/2026-T3.json` | https://calidadhusrt.github.io/sumerce/?t=2026-T3 |
@@ -37,6 +38,12 @@ publicaron), porque el Excel de ese trimestre no trae `COD_ALMERA` ni `Ejes de a
 y tiene 199 indicadores que el tablero no incluía. Reglas de ese trimestre: TOTAL INDICADORES
 cuenta todos los indicadores (no exige meta) y el proceso "SISTEMA DE INFORMACION Y ATENCION AL
 USUARIO" aparece como SIAU.
+
+## IV Trimestre 2025
+`2025-T4.json` sale de los datos guardados en `sumerceII.pbix`. Ese trimestre solo tenía
+semáforos, promesa, proceso y subgerencia: no hay filtro de ejes ni enlace a Almera, y todos
+los indicadores se muestran con tres semáforos. El cumplimiento es el `resultado SUMERCE`
+que ya venía calculado (0,6667 en vez de 0,66) y TOTAL INDICADORES cuenta todos.
 
 ## Iframe para Almera (uno por página de trimestre)
 ```html

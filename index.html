@@ -315,6 +315,7 @@ async function cargar() {
     $("origen").textContent = `Datos generados el ${j.generado}`;
     botones($("f-subgerencia"), unicos(FILAS, "subgerencia"), estado.subgerencia, () => { pintarProcesos(); pintarSumerce(); });
     casillas($("f-eje"), unicos(FILAS, "eje"), estado.eje);
+    $("f-eje").closest("fieldset").classList.toggle("oculto", !unicos(FILAS, "eje").length);  // IV Trim 2025 no trae ejes
     casillas($("f-promesa"), D.promesas.map(p => p.nombre), estado.promesa);
     botones($("e-promesa"), D.promesas.map(p => p.nombre), estado.ePromesa, pintarEscalera);
     pintarProcesos(); pintarSumerce(); pintarEscalera();
