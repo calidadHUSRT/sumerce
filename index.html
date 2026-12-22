@@ -129,7 +129,6 @@ td a:hover { text-decoration: underline; }
 </main>
 
 <script>
-const ARCHIVO = "datos.json";   // lo genera preparar.html
 const D = {
   almera: "https://sgi.almeraim.com/sgi/secciones/?a=indicadores&option=seguimientoindicador&indicadorid=",
   promesas: [
@@ -285,10 +284,29 @@ document.querySelectorAll("[data-pagina]").forEach(b => b.onclick = () => {
   $("pagina-escalera").classList.toggle("oculto", b.dataset.pagina !== "escalera");
 });
 
+// Cada trimestre es un archivo aparte: datos/2026-T3.json -> index.html?t=2026-T3
+// Sin ?t= se muestra el trimestre más reciente que exista.
+async function buscarArchivo() {
+  const t = new URLSearchParams(location.search).get("t");
+  if (t) {
+    if (!/^\d{4}-T[1-4]$/.test(t)) throw new Error(`Trimestre no válido: "${t}". Usa por ejemplo ?t=2026-T3`);
+    const r = await fetch(`datos/${t}.json`, {cache: "no-store"});
+    if (!r.ok) throw new Error(`No hay datos para ${t}. Sube datos/${t}.json al repositorio.`);
+    return r;
+  }
+  const hoy = new Date();
+  let anio = hoy.getFullYear(), q = Math.floor(hoy.getMonth() / 3) + 1;
+  for (let i = 0; i < 12; i++) {           // revisa hacia atrás hasta 3 años
+    const r = await fetch(`datos/${anio}-T${q}.json`, {cache: "no-store"});
+    if (r.ok) return r;
+    if (--q === 0) { q = 4; anio--; }
+  }
+  throw new Error("No se encontró ningún archivo en la carpeta datos/.");
+}
+
 async function cargar() {
   try {
-    const r = await fetch(ARCHIVO, {cache: "no-store"});
-    if (!r.ok) throw new Error(`No se encontró ${ARCHIVO} junto a esta página.`);
+    const r = await buscarArchivo();
     const j = await r.json();
     FILAS = j.filas.map(f => Object.fromEntries(j.campos.map((c, i) => [c, f[i]])));
     Object.assign(D, {titulo: j.titulo, meses: j.meses});

@@ -1,34 +1,38 @@
 # ¿Qué tan SUMERCÉ somos? — tablero web
 
-## Qué se sube a GitHub
-Solo **index.html**, **logo.png** y **datos.json**. El Excel NO se sube.
+Cada trimestre tiene su propio enlace. El código (`index.html`) es uno solo; los datos de
+cada trimestre van en un archivo aparte dentro de `datos/`.
 
-`datos.json` lleva únicamente lo que el tablero muestra: código, nombre del indicador,
-enlace a Almera, periodicidad, eje, promesa, proceso, subgerencia, color de los tres
-semáforos, si tiene meta y el % de cumplimiento. No lleva valores, metas, fórmulas ni
-responsables del análisis.
+| Trimestre | Archivo | Enlace |
+|---|---|---|
+| III 2026 | `datos/2026-T3.json` | https://calidadhusrt.github.io/sumerce/?t=2026-T3 |
 
-## Cada trimestre
-1. Abre `preparar.html` en tu computador (doble clic). Necesita internet para el lector de Excel.
-2. Elige el Reporte_Ind. Revisa el resumen y haz clic en **Descargar datos.json**.
-3. En el repositorio: **Add file > Upload files**, sube `datos.json` y **Commit changes**.
-4. En unos minutos el tablero muestra el nuevo trimestre. Recarga con Ctrl + F5.
+Sin `?t=`, el enlace https://calidadhusrt.github.io/sumerce/ muestra el trimestre más reciente.
 
-`preparar.html` no hace falta subirlo; no contiene datos.
+## Agregar un trimestre
+1. Abre `preparar.html` (doble clic) y elige el Reporte_Ind del trimestre.
+2. Descarga el archivo que te propone, por ejemplo `2026-T4.json`.
+3. Ponlo en la carpeta `datos/` y súbelo:
+   ```
+   git add datos/2026-T4.json
+   git commit -m "Datos IV Trimestre 2026"
+   git push
+   ```
+4. En uno o dos minutos funciona su enlace: `https://calidadhusrt.github.io/sumerce/?t=2026-T4`
+5. Agrega la fila a la tabla de arriba.
 
-## Publicar por primera vez
-1. Repositorio nuevo en calidadHUSRT, por ejemplo `sumerce`.
-2. Sube `index.html`, `logo.png` y `datos.json`.
-3. **Settings > Pages** > *Deploy from a branch* > `main` / `(root)` > **Save**.
-4. Dirección: `https://calidadhusrt.github.io/sumerce/`
+Los trimestres anteriores no cambian: cada uno conserva su archivo.
 
-## Iframe para Almera
+## Iframe para Almera (uno por página de trimestre)
 ```html
 <div style="width: 100%; height: 90vh; overflow: hidden;">
-  <iframe src="https://calidadhusrt.github.io/sumerce/" title="SUMERCE" width="100%" height="100%" frameborder="0" style="width: 100%; height: 100%; border: none;"></iframe>
+  <iframe src="https://calidadhusrt.github.io/sumerce/?t=2026-T3" title="SUMERCE III Trimestre 2026" width="100%" height="100%" frameborder="0" style="width: 100%; height: 100%; border: none;"></iframe>
 </div>
 ```
+Cambia solo `?t=2026-T3` y el título en cada página.
 
-## Si ya subiste el datos.xlsx completo
-Borrarlo no basta: queda en el historial del repositorio. Borra el repositorio
-(**Settings > Delete this repository**) y créalo de nuevo solo con estos tres archivos.
+## Qué se publica
+Solo lo que muestra el tablero: código, nombre del indicador, enlace a Almera, periodicidad,
+eje, promesa, proceso, subgerencia, color de los semáforos, si tiene meta y el % de
+cumplimiento. **Nunca subas el Excel**: el `.gitignore` lo bloquea, y `preparar.html` se
+queda solo en tu equipo.
