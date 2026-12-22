@@ -5,6 +5,7 @@ cada trimestre van en un archivo aparte dentro de `datos/`.
 
 | Trimestre | Archivo | Enlace |
 |---|---|---|
+| I 2026 | `datos/2026-T1.json` | https://calidadhusrt.github.io/sumerce/?t=2026-T1 |
 | II 2026 | `datos/2026-T2.json` | https://calidadhusrt.github.io/sumerce/?t=2026-T2 |
 | III 2026 | `datos/2026-T3.json` | https://calidadhusrt.github.io/sumerce/?t=2026-T3 |
 
@@ -29,6 +30,13 @@ Su Power Query quitaba los indicadores sin meta en abril antes de calcular todo.
 reproducir esas cifras, `2026-T2.json` se generó marcando en `preparar.html` la opción
 "Quitar del todo los indicadores sin meta en el primer mes". Para los demás trimestres,
 déjala sin marcar.
+
+## I Trimestre 2026
+`2026-T1.json` se generó con los datos guardados en `SUMERCE_T1_2026.pbix` (los que se
+publicaron), porque el Excel de ese trimestre no trae `COD_ALMERA` ni `Ejes de acreditación`
+y tiene 199 indicadores que el tablero no incluía. Reglas de ese trimestre: TOTAL INDICADORES
+cuenta todos los indicadores (no exige meta) y el proceso "SISTEMA DE INFORMACION Y ATENCION AL
+USUARIO" aparece como SIAU.
 
 ## Iframe para Almera (uno por página de trimestre)
 ```html
