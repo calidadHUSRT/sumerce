@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué tan SUMERCÉ somos?</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #f1f1f1; color: #222; font-family: "Segoe UI", Arial, sans-serif; font-size: 13px; }
+main { padding: 12px 16px; max-width: 1500px; margin: auto; }
+header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+h1 { margin: 0; font-size: 20px; color: #2b2a5e; }
+.origen { margin-left: auto; font-size: 12px; color: #666; }
+.rotulo { display: block; font-size: 14px; margin: 6px 0 5px; }
+.aviso { font-size: 12px; color: #555; padding: 6px 2px; }
+.oculto { display: none !important; }
+.estado { margin: 40px auto; max-width: 560px; padding: 18px; background: white; border-radius: 10px; font-size: 15px; text-align: center; }
+.archivo { font-size: 12px; color: #2b2a5e; cursor: pointer; text-decoration: underline; }
+.archivo input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.archivo:focus-within { outline: 3px solid #5fa9dc; }
+
+.botones { display: flex; flex-wrap: wrap; gap: 4px; }
+.botones button { flex: 1 1 120px; min-height: 46px; padding: 4px 8px; border: 1px solid #8a8a8a; background: white; color: #333; font: 11px/1.25 "Segoe UI", Arial, sans-serif; cursor: pointer; }
+.botones button:hover { background: #e8e8f2; }
+.botones button[aria-pressed="true"] { background: #2b2a5e; border-color: #2b2a5e; color: white; font-weight: 600; }
+.botones button:focus-visible, .casillas input:focus-visible { outline: 3px solid #5fa9dc; }
+.pestanas button { flex: none; min-height: 34px; padding: 4px 16px; border-radius: 18px; font-size: 13px; }
+.casillas { display: grid; gap: 3px; }
+.casillas label { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.casillas input { width: 17px; height: 17px; margin: 0; accent-color: #2b2a5e; }
+
+.sumerce { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; }
+.logo { width: 100%; }
+.total { text-align: center; font-size: 14px; margin: 6px 0 12px; }
+.numero { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.total .numero { font-size: 32px; }
+.tarjetas { display: grid; gap: 9px; }
+.tarjeta { text-align: center; padding: 6px 4px; border-left: 5px solid #333; border-radius: 3px; color: white; font-size: 13px; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.arriba { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr) 170px; gap: 18px; margin-bottom: 8px; }
+.procesos { max-height: 156px; overflow-y: auto; }
+.busquedas { display: grid; grid-template-columns: 260px 260px auto; gap: 14px; align-items: end; margin-bottom: 10px; }
+.busquedas input { width: 100%; height: 38px; padding: 0 10px; border: 1px solid #555; font-size: 14px; }
+#borrar { justify-self: end; height: 46px; padding: 0 50px; border: 0; border-radius: 16px; background: #7ddba8; font: 14px "Segoe UI", Arial, sans-serif; cursor: pointer; }
+#borrar:hover { background: #62cc94; }
+.abajo { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; align-items: start; }
+.rueda svg { width: 100%; height: auto; display: block; }
+
+.tabla { max-height: 470px; overflow: auto; background: white; border: 2px solid #1f1f1f; border-radius: 6px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th { position: sticky; top: 0; background: #1f1f1f; color: white; padding: 9px 6px; }
+td { padding: 7px 6px; border-bottom: 1px solid #ddd; }
+tbody tr:nth-child(even) { background: #f7f7f7; }
+.centro { text-align: center; }
+td a { color: #0b4fa6; text-decoration: none; }
+td a:hover { text-decoration: underline; }
+.punto { width: 18px; height: 18px; margin: auto; border-radius: 50%; border: 1px solid #333; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+
+.dos-escalera { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.ranking { max-height: 600px; margin-top: 10px; }
+.escalera { position: relative; height: 700px; border-radius: 20px; background: linear-gradient(180deg, #e9ecef, #dfe6e9); box-shadow: 0 10px 25px rgba(0,0,0,.15); }
+.escalon { position: absolute; height: 14.3%; padding: 8px 16px; border-radius: 8px; color: white; font-size: 12px; font-weight: 600; overflow: auto; text-shadow: 0 1px 1px rgba(0,0,0,.25); }
+.rango { position: absolute; right: 12px; font-size: 18px; font-weight: 300; }
+.trofeo { position: absolute; bottom: 85.8%; left: 60%; transform: translateX(-50%); font-size: 56px; }
+
+@media (max-width: 1150px) {
+  .arriba, .abajo, .dos-escalera { grid-template-columns: minmax(0, 1fr); }
+  .rueda { max-width: 400px; margin: auto; width: 100%; }
+}
+@media (max-width: 760px) {
+  .sumerce { grid-template-columns: minmax(0, 1fr); }
+  .logo { max-width: 160px; }
+  .tarjetas { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+  .busquedas { grid-template-columns: minmax(0, 1fr); }
+  #borrar { justify-self: stretch; }
+  .rango { font-size: 12px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="titulo"></h1>
+    <div class="botones pestanas" role="group" aria-label="Página">
+      <button type="button" data-pagina="sumerce" aria-pressed="true">SUMERCE</button>
+      <button type="button" data-pagina="escalera" aria-pressed="false">Escalera de procesos</button>
+    </div>
+    <span class="origen" id="origen"></span>
+  </header>
+  <div class="estado" id="estado" role="status">Cargando datos…</div>
+
+  <section id="pagina-sumerce" class="sumerce oculto">
+    <aside>
+      <img class="logo" alt="¿Qué tan SUMERCÉ somos?" src="logo.png">
+      <div class="total" id="total"></div>
+      <div class="tarjetas" id="tarjetas"></div>
+    </aside>
+    <div>
+      <div class="arriba">
+        <div>
+          <div class="botones" id="f-subgerencia" role="group" aria-label="Subgerencia"></div>
+          <div class="rotulo" id="titulo-proceso"></div>
+          <div class="botones procesos" id="f-proceso" role="group" aria-label="Proceso"></div>
+        </div>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="rotulo">Ejes de acreditación</legend>
+          <div class="casillas" id="f-eje"></div></fieldset>
+        <fieldset style="border:0;padding:0;margin:0"><legend class="rotulo">PROMESA DE VALOR</legend>
+          <div class="casillas" id="f-promesa"></div></fieldset>
+      </div>
+      <div class="busquedas">
+        <div><label class="rotulo" for="f-codigo">Código Indicador</label><input id="f-codigo" type="search" placeholder="Búsqueda"></div>
+        <div><label class="rotulo" for="f-indicador">Indicador</label><input id="f-indicador" type="search" placeholder="Búsqueda"></div>
+        <button type="button" id="borrar">Borrar Filtros</button>
+      </div>
+      <div class="abajo">
+        <div><div class="tabla" id="tabla"></div><div class="aviso" id="conteo" aria-live="polite"></div></div>
+        <div class="rueda" id="rueda" role="img" aria-label="Cumplimiento por promesa de valor"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pagina-escalera" class="dos-escalera oculto">
+    <div>
+      <div class="rotulo">Promesa de valor</div>
+      <div class="botones" id="e-promesa" role="group" aria-label="Promesa de valor"></div>
+      <div class="tabla ranking" id="e-tabla"></div>
+    </div>
+    <div class="escalera" id="e-escalera"></div>
+  </section>
+</main>
+
+<script>
+const ARCHIVO = "datos.json";   // lo genera preparar.html
+const D = {
+  almera: "https://sgi.almeraim.com/sgi/secciones/?a=indicadores&option=seguimientoindicador&indicadorid=",
+  promesas: [
+    {nombre: "Seguro", letra: "S", color: "#EC6E62"}, {nombre: "Universitario", letra: "U", color: "#EA964D"},
+    {nombre: "Mejorado", letra: "M", color: "#F4CF3B"}, {nombre: "Eficiente", letra: "E", color: "#5DC3AE"},
+    {nombre: "Responsable", letra: "R", color: "#5FABDC"}, {nombre: "Cálido", letra: "C", color: "#AAB5B7"},
+    {nombre: "Excelente", letra: "E", color: "#A47BB3"}],
+};
+let FILAS = [];
+const COLOR = {verde: "#63BE7B", rojo: "#F8696B", otro: "#FFEB84", vacio: "#D9D9D9"};
+const ESCALONES = [["< 80%","#c0392b, #e74c3c",0,0], ["80% - 84%","#e67e22, #f39c12",1,8],
+  ["85% - 89%","#d4ac0d, #f1c40f",2,16], ["90% - 94%","#6c3483, #8e44ad",3,24],
+  ["95% - 99%","#2471a3, #3498db",4,32], ["100%","#27ae60, #2ecc71",5,40]];
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (x, d = 1) => x == null || isNaN(x) ? "–" : (x * 100).toFixed(d).replace(".", ",") + "%";
+const miles = n => n.toLocaleString("es-CO");
+const unicos = (f, c) => [...new Set(f.map(r => r[c]).filter(Boolean))].sort((a, b) => a.localeCompare(b, "es"));
+const promedio = v => { const n = v.filter(x => x != null && !isNaN(x)); return n.length ? n.reduce((a, b) => a + b, 0) / n.length : null; };
+
+// ----------------------------------------------------------------- Medidas (iguales al .pbix)
+const totalIndicadores = f => new Set(f.filter(r => r.con_meta).map(r => r.indicador)).size;
+const porPromesa = f => D.promesas.map(p => {
+  const d = f.filter(r => r.promesa === p.nombre);
+  return {...p, cantidad: totalIndicadores(d), promedio: promedio(d.map(r => r.cumplimiento))};
+});
+const promedioSumerce = f => promedio(porPromesa(f).map(p => p.promedio));
+const intervalo = p => p === 1 ? "100%" : p >= .95 ? "95% - 99%" : p >= .90 ? "90% - 94%" : p >= .85 ? "85% - 89%" : p >= .80 ? "80% - 84%" : "< 80%";
+
+// ----------------------------------------------------------------- Controles
+const estado = {subgerencia: new Set(), proceso: new Set(), eje: new Set(), promesa: new Set(), ePromesa: new Set()};
+
+function botones(contenedor, opciones, conjunto, alCambiar) {
+  contenedor.innerHTML = "";
+  for (const o of opciones) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = o; b.setAttribute("aria-pressed", conjunto.has(o));
+    b.onclick = () => { conjunto.has(o) ? conjunto.delete(o) : conjunto.add(o); b.setAttribute("aria-pressed", conjunto.has(o)); alCambiar(); };
+    contenedor.append(b);
+  }
+}
+function casillas(contenedor, opciones, conjunto) {
+  contenedor.innerHTML = "";
+  for (const o of opciones) {
+    const l = document.createElement("label"), c = document.createElement("input");
+    c.type = "checkbox"; c.checked = conjunto.has(o);
+    c.onchange = () => { c.checked ? conjunto.add(o) : conjunto.delete(o); pintarSumerce(); };
+    l.append(c, o); contenedor.append(l);
+  }
+}
+
+function filtrar() {
+  const cod = $("f-codigo").value.trim(), txt = $("f-indicador").value.trim().toLocaleLowerCase("es");
+  const ok = (s, v) => !s.size || s.has(v);
+  return FILAS.filter(r => ok(estado.subgerencia, r.subgerencia) && ok(estado.proceso, r.proceso) &&
+    ok(estado.eje, r.eje) && ok(estado.promesa, r.promesa) &&
+    (!cod || r.codigo.includes(cod)) && (!txt || r.indicador.toLocaleLowerCase("es").includes(txt)));
+}
+
+function pintarProcesos() {
+  const posibles = unicos(estado.subgerencia.size ? FILAS.filter(r => estado.subgerencia.has(r.subgerencia)) : FILAS, "proceso");
+  for (const p of [...estado.proceso]) if (!posibles.includes(p)) estado.proceso.delete(p);
+  $("titulo-proceso").textContent = `PROCESO (${posibles.length})`;
+  botones($("f-proceso"), posibles, estado.proceso, pintarSumerce);
+}
+
+// ----------------------------------------------------------------- Página SUMERCE
+function rueda(t) {
+  let s = "<svg viewBox='0 0 500 500' xmlns='http://www.w3.org/2000/svg'><g transform='translate(250,250)'>";
+  t.forEach((p, i) => s += `<path d='M0,-220 A220,220 0 0,1 169.4,-140.7 L0,0 Z' fill='${p.promedio == null ? "#e4e4e4" : p.color}' stroke='white' stroke-width='8' transform='rotate(${i * 360 / 7})'/>`);
+  s += "<circle r='112' fill='white'/>";
+  t.forEach((p, i) => {
+    if (p.promedio == null) return;
+    const a = (i * 360 / 7 + 180 / 7) * Math.PI / 180, x = 166 * Math.sin(a), y = -166 * Math.cos(a);
+    s += `<text x='${x}' y='${y - 6}' text-anchor='middle' font-size='38' font-weight='700' fill='white'>${p.letra}</text>`;
+    s += `<text x='${x}' y='${y + 20}' text-anchor='middle' font-size='16' fill='white'>${pct(p.promedio)}</text>`;
+  });
+  s += `<text y='-14' text-anchor='middle' font-size='13' fill='#666'>PROMEDIO</text>`;
+  s += `<text y='26' text-anchor='middle' font-size='36' font-weight='700' fill='#1b5e20'>${pct(promedio(t.map(p => p.promedio)))}</text></g></svg>`;
+  return s;
+}
+
+function punto(e) {
+  const t = {verde: "Cumple", rojo: "No cumple", vacio: "Sin dato"}[e] || e;
+  return `<div class="punto" style="background:${COLOR[e]}" title="${t}" role="img" aria-label="${t}"></div>`;
+}
+
+function pintarSumerce() {
+  const f = filtrar(), t = porPromesa(f);
+  $("total").innerHTML = `<div class="numero">${miles(totalIndicadores(f))}</div>TOTAL INDICADORES`;
+  $("tarjetas").innerHTML = t.map(p => `<div class="tarjeta" style="background:${p.color}"><div class="numero">${p.cantidad}</div>${p.nombre.toUpperCase()}</div>`).join("");
+  $("rueda").innerHTML = rueda(t);
+  $("conteo").textContent = `${miles(f.length)} indicadores`;
+  if (!f.length) { $("tabla").innerHTML = "<p class='aviso'>Ningún indicador coincide con los filtros.</p>"; return; }
+  const filas = f.map(r => {
+    const nombre = r.almera ? `<a href="${D.almera}${r.almera}" target="_blank" rel="noopener noreferrer">${esc(r.indicador)}</a>` : esc(r.indicador);
+    const puntos = r.periodicidad === "Mensual"
+      ? [r.sem1, r.sem2, r.sem3].map(s => `<td class="centro">${punto(s)}</td>`).join("")
+      : `<td colspan="3" class="centro">${punto(r.sem3)}</td>`;
+    return `<tr><td class="centro">${esc(r.codigo)}</td><td>${nombre}</td>${puntos}<td class="centro"><b>${esc(r.texto)}</b></td></tr>`;
+  }).join("");
+  $("tabla").innerHTML = `<table><thead><tr><th>Código</th><th>Indicador</th>${D.meses.map(m => `<th>${m}</th>`).join("")}<th>%</th></tr></thead><tbody>${filas}</tbody></table>`;
+}
+
+// ----------------------------------------------------------------- Página Escalera
+function pintarEscalera() {
+  const f = estado.ePromesa.size ? FILAS.filter(r => estado.ePromesa.has(r.promesa)) : FILAS;
+  let t = unicos(f, "proceso").map(p => {
+    const d = f.filter(r => r.proceso === p);
+    return {proceso: p, indicadores: totalIndicadores(d), promedio: promedioSumerce(d),
+            todos: FILAS.filter(r => r.proceso === p).length};
+  }).filter(r => r.promedio != null);
+  const valores = [...new Set(t.map(r => r.promedio))].sort((a, b) => b - a);
+  t.forEach(r => { r.ranking = valores.indexOf(r.promedio) + 1; r.intervalo = intervalo(r.promedio); });
+  t.sort((a, b) => a.ranking - b.ranking || a.proceso.localeCompare(b.proceso, "es"));
+
+  $("e-tabla").innerHTML = `<table><thead><tr><th>Ranking</th><th>Proceso</th><th>Total indicadores</th><th>Promedio SUMERCE</th></tr></thead><tbody>${
+    t.map(r => `<tr><td class="centro">${r.ranking}</td><td>${esc(r.proceso)}</td><td class="centro">${r.indicadores}</td><td class="centro">${pct(r.promedio, 2)}</td></tr>`).join("")}</tbody></table>`;
+
+  let html = "";
+  for (const [nombre, colores, nivel, izq] of ESCALONES) {
+    let d = t.filter(r => r.intervalo === nombre), textos;
+    if (nombre === "< 80%" && d.length) {
+      const peor = Math.max(...d.map(r => r.ranking));
+      textos = d.map(r => (r.ranking >= peor - 1 ? "⚠️ " : "") + r.proceso);
+    } else if (nombre === "100%" && d.length) {
+      d = [...d].sort((a, b) => b.todos - a.todos);
+      const cant = [...new Set(d.map(r => r.todos))];
+      textos = d.map(r => (["🥇 ", "🥈 ", "🥉 "][cant.indexOf(r.todos)] || "") + r.proceso);
+    } else textos = d.map(r => r.proceso);
+    html += `<div class="escalon" style="bottom:${nivel * 14.3}%;left:${izq}%;width:${83 - izq}%;background:linear-gradient(90deg,${colores})">${textos.map(esc).join("<br>")}</div>`;
+    html += `<div class="rango" style="bottom:${nivel * 14.3 + 5}%">${esc(nombre)}</div>`;
+  }
+  $("e-escalera").innerHTML = html + `<div class="trofeo" aria-hidden="true">🏆</div>`;
+}
+
+// ----------------------------------------------------------------- Inicio
+let espera;
+for (const id of ["f-codigo", "f-indicador"]) {
+  $(id).oninput = () => { clearTimeout(espera); espera = setTimeout(pintarSumerce, 250); };
+}
+$("borrar").onclick = () => {
+  for (const k of ["subgerencia", "proceso", "eje", "promesa"]) estado[k].clear();
+  $("f-codigo").value = $("f-indicador").value = "";
+  document.querySelectorAll("#f-subgerencia button").forEach(b => b.setAttribute("aria-pressed", "false"));
+  document.querySelectorAll("#pagina-sumerce input[type=checkbox]").forEach(c => c.checked = false);
+  pintarProcesos(); pintarSumerce();
+};
+document.querySelectorAll("[data-pagina]").forEach(b => b.onclick = () => {
+  if (!FILAS.length) return;
+  document.querySelectorAll("[data-pagina]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("pagina-sumerce").classList.toggle("oculto", b.dataset.pagina !== "sumerce");
+  $("pagina-escalera").classList.toggle("oculto", b.dataset.pagina !== "escalera");
+});
+
+async function cargar() {
+  try {
+    const r = await fetch(ARCHIVO, {cache: "no-store"});
+    if (!r.ok) throw new Error(`No se encontró ${ARCHIVO} junto a esta página.`);
+    const j = await r.json();
+    FILAS = j.filas.map(f => Object.fromEntries(j.campos.map((c, i) => [c, f[i]])));
+    Object.assign(D, {titulo: j.titulo, meses: j.meses});
+    $("titulo").textContent = D.titulo;
+    document.title = `¿Qué tan SUMERCÉ somos? · ${D.titulo}`;
+    $("origen").textContent = `Datos generados el ${j.generado}`;
+    botones($("f-subgerencia"), unicos(FILAS, "subgerencia"), estado.subgerencia, () => { pintarProcesos(); pintarSumerce(); });
+    casillas($("f-eje"), unicos(FILAS, "eje"), estado.eje);
+    casillas($("f-promesa"), D.promesas.map(p => p.nombre), estado.promesa);
+    botones($("e-promesa"), D.promesas.map(p => p.nombre), estado.ePromesa, pintarEscalera);
+    pintarProcesos(); pintarSumerce(); pintarEscalera();
+    $("estado").classList.add("oculto");
+    $("pagina-sumerce").classList.remove("oculto");
+  } catch (e) {
+    $("estado").textContent = e.message;
+  }
+}
+cargar();
+</script>
+</body>
+</html>
