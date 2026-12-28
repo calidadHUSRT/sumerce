@@ -57,7 +57,6 @@ legend.rotulo + * { clear: both; }
 .botones button:hover { background: var(--marca-claro); border-color: #a9a8d0; }
 .botones button[aria-pressed="true"] { background: var(--marca); border-color: var(--marca); color: white; font-weight: 600; }
 #f-subgerencia { margin-bottom: 16px; }
-.procesos { max-height: 136px; overflow-y: auto; padding-right: 4px; }
 .procesos button { flex-basis: 150px; min-height: 34px; }
 .casillas { display: grid; gap: 2px; }
 .casillas label { display: flex; align-items: center; gap: 9px; padding: 4px 6px; border-radius: 7px; font-size: 13px; cursor: pointer; }
@@ -69,10 +68,12 @@ legend.rotulo + * { clear: both; }
 #borrar:hover { background: var(--marca-claro); border-color: var(--marca); }
 
 /* ---------- Tabla + rueda */
-/* Los dos recuadros tienen la misma altura: la tabla ocupa todo su recuadro y la rueda se centra en el suyo. */
+/* Los dos recuadros tienen la misma altura. La rueda fija esa altura; la tabla se acomoda al espacio
+   que queda (tabla-caja) y se desplaza por dentro con la rueda del mouse, sin barra visible. */
 .abajo { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 16px; align-items: stretch; }
 .abajo > .panel { display: flex; flex-direction: column; }
-.abajo .tabla { flex: 1 1 auto; height: 640px; max-height: none; }
+.tabla-caja { position: relative; flex: 1 1 auto; min-height: 500px; }
+.tabla-caja .tabla { position: absolute; inset: 0; max-height: none; }
 .busquedas { display: flex; gap: 10px; margin-left: auto; flex-wrap: wrap; }
 .busquedas input { width: 230px; height: 34px; padding: 0 12px 0 32px; border: 1px solid var(--borde-fuerte); border-radius: 999px; font: 13px "Segoe UI", system-ui, sans-serif;
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%235f6478' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='m9.5 9.5 3 3'/%3E%3C/svg%3E") no-repeat 12px center; }
@@ -80,17 +81,14 @@ legend.rotulo + * { clear: both; }
 .busquedas input#f-codigo { width: 140px; }
 .contador { font-size: 12px; color: var(--suave); background: var(--marca-claro); padding: 3px 10px; border-radius: 999px; }
 .rueda { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; }
-.rueda svg { width: 100%; max-width: 360px; height: auto; display: block; }
-.leyenda { display: grid; gap: 2px; margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--borde); list-style: none; }
-.leyenda li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto 64px; align-items: center; gap: 10px; padding: 4px 6px; border-radius: 7px; font-size: 13px; }
-.leyenda li:hover { background: var(--marca-claro); }
-.leyenda .muestra { width: 12px; height: 12px; }
-.leyenda .cant { color: var(--suave); font-size: 12px; font-variant-numeric: tabular-nums; }
-.leyenda .valor { text-align: right; }
+.rueda svg { width: 100%; max-width: 400px; height: auto; display: block; }
 .rueda path { transition: opacity .15s; }
 .rueda path:hover { opacity: .85; }
 
-.tabla { max-height: 560px; overflow: auto; border: 1px solid var(--borde); border-radius: 10px; }
+.tabla { max-height: 560px; overflow: auto; border: 1px solid var(--borde); border-radius: 10px; scrollbar-width: none; }
+.tabla::-webkit-scrollbar { display: none; }
+/* Opciones de filtro que no aplican con lo elegido en los demás filtros */
+.botones button[hidden], .casillas label[hidden] { display: none; }
 table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
 th { position: sticky; top: 0; z-index: 1; background: #f6f7fb; color: var(--suave); padding: 10px 8px; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; border-bottom: 1px solid var(--borde); text-align: left; }
 th.centro { text-align: center; }
@@ -122,7 +120,8 @@ td a:hover { text-decoration: underline; }
   .arriba > :first-child { grid-column: 1 / -1; }
   .arriba > * + * { padding-left: 0; border-left: 0; padding-top: 16px; border-top: 1px solid var(--borde); }
   .rueda-panel { max-width: 480px; width: 100%; margin: auto; }
-  .abajo .tabla { height: auto; max-height: 560px; }
+  .tabla-caja { min-height: 0; }
+  .tabla-caja .tabla { position: static; max-height: 560px; }
 }
 @media (max-width: 760px) {
   main { padding: 0 12px 20px; }

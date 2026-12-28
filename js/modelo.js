@@ -59,12 +59,12 @@ export class Modelo {
   get cargado() { return this.filas.length > 0; }
   opciones(campo) { return unicos(this.filas, campo); }
 
-  // Procesos de las subgerencias elegidas; quita de la selección los que ya no aplican.
-  procesosPosibles() {
-    const sub = this.filtros.subgerencia;
-    const posibles = unicos(sub.size ? this.filas.filter(r => sub.has(r.subgerencia)) : this.filas, "proceso");
-    for (const p of [...this.filtros.proceso]) if (!posibles.includes(p)) this.filtros.proceso.delete(p);
-    return posibles;
+  // Filtros cruzados: opciones de un grupo que existen con lo elegido en los DEMÁS filtros
+  // (y la búsqueda). Las ya elegidas se mantienen para poder quitarlas.
+  disponibles(grupo) {
+    const hay = new Set(this.filtradas(grupo).map(r => r[grupo]));
+    const todas = grupo === "promesa" ? PROMESAS.map(p => p.nombre) : this.opciones(grupo);
+    return todas.filter(o => hay.has(o) || this.filtros[grupo].has(o));
   }
 
   // Sin "multiple": selección única (elegir otra vez la única opción activa la quita).
@@ -82,11 +82,11 @@ export class Modelo {
     this.busqueda = {codigo: "", indicador: ""};
   }
 
-  filtradas() {
-    const {subgerencia, proceso, eje, promesa} = this.filtros;
+  // Filas que cumplen todos los filtros; con "excepto" se ignora ese grupo (para los filtros cruzados).
+  filtradas(excepto) {
+    const grupos = ["subgerencia", "proceso", "eje", "promesa"].filter(g => g !== excepto && this.filtros[g].size);
     const cod = this.busqueda.codigo.trim(), txt = this.busqueda.indicador.trim().toLocaleLowerCase("es");
-    const ok = (s, v) => !s.size || s.has(v);
-    return this.filas.filter(r => ok(subgerencia, r.subgerencia) && ok(proceso, r.proceso) && ok(eje, r.eje) && ok(promesa, r.promesa) &&
+    return this.filas.filter(r => grupos.every(g => this.filtros[g].has(r[g])) &&
       (!cod || r.codigo.includes(cod)) && (!txt || r.indicador.toLocaleLowerCase("es").includes(txt)));
   }
 

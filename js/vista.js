@@ -68,6 +68,11 @@ export function marcarCasillas(id, seleccion) {
   setTimeout(marcar);
 }
 
+// Oculta las opciones que no están en "visibles" (no se recrean: el foco del teclado se conserva).
+export function mostrarOpciones(id, visibles) {
+  $(id).querySelectorAll("[data-opcion]").forEach(el => (el.closest("label") || el).hidden = !visibles.includes(el.dataset.opcion));
+}
+
 export function mostrarEjes(visible) { $("f-eje").closest("fieldset").classList.toggle("oculto", !visible); }
 export function tituloProcesos(cantidad) { $("titulo-proceso").textContent = `PROCESO (${cantidad})`; }
 
@@ -105,8 +110,6 @@ export function pintarSumerce({filas, total, promesas, promedio}, meses) {
   $("total").innerHTML = `<div class="numero">${miles(total)}</div>TOTAL INDICADORES`;
   $("tarjetas").innerHTML = promesas.map(p => `<div class="tarjeta" style="--c:${p.color}"><div class="numero">${p.cantidad}</div><div class="nombre">${p.nombre.toUpperCase()}</div></div>`).join("");
   $("rueda").innerHTML = rueda(promesas, promedio);
-  $("leyenda").innerHTML = promesas.map(p => `<li><span class="muestra" style="background:${p.color}"></span><span>${p.nombre}</span>` +
-    `<span class="cant">${miles(p.cantidad)} ind.</span><span class="valor">${pct(p.promedio)}</span></li>`).join("");
   $("conteo").textContent = `${miles(filas.length)} indicadores`;
   if (!filas.length) { $("tabla").innerHTML = "<p class='aviso'>Ningún indicador coincide con los filtros.</p>"; return; }
   const cuerpo = filas.map(r => {
