@@ -12,9 +12,13 @@ en un archivo aparte dentro de `datos/`.
 | `js/vista.js` | Dibuja tarjetas, filtros, tabla, rueda y escalera, y avisa de los clics. No calcula nada. |
 | `js/controlador.js` | Arranca el tablero, recibe los clics, actualiza el modelo y pide a la vista que redibuje. |
 
+Si cambias algo en `css/` o `js/`, sube el número `?v=` en las dos líneas marcadas con VERSION
+en `index.html` (por ejemplo `2026-12-28b` → `2027-01-15`); así ningún navegador mezcla archivos viejos y nuevos.
+
 Para probarlo en tu equipo hace falta un servidor local (con doble clic no carga los datos):
 `python -m http.server` en la carpeta y abrir http://localhost:8000/?t=2026-T3
 
+## Enlaces por trimestre
 | Trimestre | Archivo | Enlace |
 |---|---|---|
 | IV 2025 | `datos/2025-T4.json` | https://calidadhusrt.github.io/sumerce/?t=2025-T4 |

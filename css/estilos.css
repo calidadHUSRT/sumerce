@@ -68,8 +68,8 @@ legend.rotulo + * { clear: both; }
 #borrar:hover { background: var(--marca-claro); border-color: var(--marca); }
 
 /* ---------- Tabla + rueda */
-/* Los dos recuadros tienen la misma altura. La rueda fija esa altura; la tabla se acomoda al espacio
-   que queda (tabla-caja) y se desplaza por dentro con la rueda del mouse, sin barra visible. */
+/* Los dos recuadros tienen la misma altura; la tabla ocupa el espacio que queda (tabla-caja)
+   y se desplaza por dentro con su propia barra. */
 .abajo { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 16px; align-items: stretch; }
 .abajo > .panel { display: flex; flex-direction: column; }
 .tabla-caja { position: relative; flex: 1 1 auto; min-height: 500px; }
@@ -85,8 +85,8 @@ legend.rotulo + * { clear: both; }
 .rueda path { transition: opacity .15s; }
 .rueda path:hover { opacity: .85; }
 
-.tabla { max-height: 560px; overflow: auto; border: 1px solid var(--borde); border-radius: 10px; scrollbar-width: none; }
-.tabla::-webkit-scrollbar { display: none; }
+.tabla, .procesos { overflow: auto; scrollbar-width: thin; scrollbar-color: #b9bccb transparent; }
+.tabla { max-height: 560px; border: 1px solid var(--borde); border-radius: 10px; }
 /* Opciones de filtro que no aplican con lo elegido en los demás filtros */
 .botones button[hidden], .casillas label[hidden] { display: none; }
 table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; }
@@ -135,4 +135,47 @@ td a:hover { text-decoration: underline; }
   .escalon { column-count: 1 !important; }
   .rango { font-size: 12px; }
   #tabla table { min-width: 680px; }
+}
+
+/* ---------- Pantalla completa (escritorio): la página cabe en la ventana, sin la barra del
+   navegador. Lo que no cabe se desplaza dentro de su recuadro: tabla, ranking y lista de procesos.
+   En pantallas bajas o angostas se vuelve a la página normal con desplazamiento. */
+@media (min-width: 1151px) and (min-height: 620px) {
+  html, body { height: 100%; overflow: hidden; }
+  main { height: 100vh; display: flex; flex-direction: column; padding-bottom: 14px; }
+  header { flex: none; position: static; margin-bottom: 12px; padding: 6px 20px; }
+  .logo { height: 44px; }
+  #pagina-sumerce, #pagina-escalera { flex: 1 1 auto; min-height: 0; }
+
+  #pagina-sumerce { display: flex; flex-direction: column; }
+  .kpis { flex: none; margin-bottom: 12px; }
+  .total { padding: 10px 16px; }
+  .total .numero { font-size: 30px; }
+  .tarjetas { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+  .tarjeta { padding: 10px 12px 8px; }
+  .tarjeta .nombre { font-size: 10.5px; letter-spacing: .03em; }
+  .numero { font-size: 24px; }
+
+  .filtros { flex: none; margin-bottom: 12px; padding: 12px 18px; }
+  .filtros .panel-cab { margin-bottom: 6px; }
+  #borrar { height: 30px; }
+  .rotulo { margin-bottom: 6px; }
+  .botones button { min-height: 32px; padding: 4px 8px; }
+  #f-subgerencia { margin-bottom: 10px; }
+  .procesos { max-height: 108px; padding-right: 4px; }
+  .procesos button { min-height: 30px; }
+  .casillas label { padding: 2px 6px; }
+
+  .abajo { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+  .abajo > .panel { min-height: 0; padding: 12px 16px; }
+  .abajo .panel-cab { margin-bottom: 8px; }
+  .tabla-caja { min-height: 0; }
+  .rueda { min-height: 0; }
+  .rueda svg { width: auto; height: 100%; max-width: 100%; }
+
+  #pagina-escalera { grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  #pagina-escalera > .panel { display: flex; flex-direction: column; min-height: 0; }
+  .ranking { flex: 1 1 auto; min-height: 0; max-height: none; }
+  .escalera { height: auto; min-height: 0; }
+  .trofeo { font-size: 44px; }
 }

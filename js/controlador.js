@@ -1,8 +1,10 @@
 // CONTROLADOR: arranca la app, recibe los clics y búsquedas de la vista, actualiza el
 // modelo y le pide a la vista que vuelva a dibujar lo que cambió.
 
-import {Modelo, PROMESAS} from "./modelo.js";
-import * as vista from "./vista.js";
+// Modelo y vista se cargan con la misma versión (?v=...) con la que index.html cargó este
+// archivo: así el navegador nunca mezcla una vista vieja guardada en caché con una página nueva.
+const version = new URL(import.meta.url).search;
+const [{Modelo, PROMESAS}, vista] = await Promise.all([import(`./modelo.js${version}`), import(`./vista.js${version}`)]);
 
 const modelo = new Modelo();
 const multiple = e => e.ctrlKey || e.metaKey;   // Ctrl + clic (Cmd en Mac)
