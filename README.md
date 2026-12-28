@@ -1,7 +1,19 @@
 # ¿Qué tan SUMERCÉ somos? — tablero web
 
-Cada trimestre tiene su propio enlace. El código (`index.html`) es uno solo; los datos de
-cada trimestre van en un archivo aparte dentro de `datos/`.
+Cada trimestre tiene su propio enlace. El código es uno solo; los datos de cada trimestre van
+en un archivo aparte dentro de `datos/`.
+
+## Código (modelo, vista y controlador)
+| Archivo | Qué hace |
+|---|---|
+| `index.html` | Estructura de la página. |
+| `css/estilos.css` | Apariencia. |
+| `js/modelo.js` | Carga el trimestre, guarda los filtros elegidos y calcula las medidas (iguales al .pbix). No toca la página. |
+| `js/vista.js` | Dibuja tarjetas, filtros, tabla, rueda y escalera, y avisa de los clics. No calcula nada. |
+| `js/controlador.js` | Arranca el tablero, recibe los clics, actualiza el modelo y pide a la vista que redibuje. |
+
+Para probarlo en tu equipo hace falta un servidor local (con doble clic no carga los datos):
+`python -m http.server` en la carpeta y abrir http://localhost:8000/?t=2026-T3
 
 | Trimestre | Archivo | Enlace |
 |---|---|---|
