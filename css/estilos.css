@@ -111,6 +111,48 @@ td a:hover { text-decoration: underline; }
 .rango { position: absolute; right: 14px; font-size: 16px; font-weight: 600; color: var(--suave); }
 .trofeo { position: absolute; bottom: 85.8%; left: 60%; transform: translateX(-50%); font-size: 56px; }
 
+/* Muñeco que sube la escalera. Cada escalón k (0 = rojo) tiene su borde libre a la izquierda
+   del siguiente: left = 8k % (el muñeco se corre 1 % a la izquierda), bottom = 14,3·(k+1) %. El muñeco camina en cada borde y salta al
+   siguiente; arriba, junto al trofeo, desaparece y vuelve a empezar (12 s por vuelta). */
+.munieco { position: absolute; z-index: 2; width: 9.5%; min-width: 48px; max-width: 96px; aspect-ratio: 4 / 5; pointer-events: none;
+  left: 15%; bottom: 42.9%; animation: subir 12s linear infinite; }
+.munieco svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.m-borde { fill: none; stroke: #1b2340; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.m-relleno { fill: none; stroke: #2f74c0; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.m-cabeza { fill: #2f74c0; stroke: #1b2340; stroke-width: 3; }
+.m-rayas { fill: none; stroke: #9cc6ef; stroke-width: 1.6; stroke-linecap: round; }
+.m-cuerpo { animation: rebote .7s ease-in-out infinite; }
+.m-brazo-atras, .m-brazo-frente { transform-origin: 41px 31px; }
+.m-pierna-atras, .m-pierna-frente { transform-origin: 36px 58px; }
+.m-brazo-frente, .m-pierna-atras { animation: balanceo .7s ease-in-out infinite; }
+.m-brazo-atras, .m-pierna-frente { animation: balanceo .7s ease-in-out infinite reverse; }
+@keyframes balanceo { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+@keyframes rebote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes subir {
+  0%      { left: 0%;  bottom: 14.3%; opacity: 0; }
+  3%      { opacity: 1; }
+  11.7%   { left: 0%;  bottom: 14.3%; }
+  14.2%   { left: 3.5%;  bottom: 33%; }
+  16.7%   { left: 7%;  bottom: 28.6%; }
+  28.3%   { left: 7%;  bottom: 28.6%; }
+  30.8%   { left: 11%; bottom: 47.3%; }
+  33.3%   { left: 15%; bottom: 42.9%; }
+  45%     { left: 15%; bottom: 42.9%; }
+  47.5%   { left: 19%; bottom: 61.6%; }
+  50%     { left: 23%; bottom: 57.2%; }
+  61.7%   { left: 23%; bottom: 57.2%; }
+  64.2%   { left: 27%; bottom: 75.9%; }
+  66.7%   { left: 31%; bottom: 71.5%; }
+  78.3%   { left: 31%; bottom: 71.5%; }
+  80.8%   { left: 36%;   bottom: 90.2%; }
+  83.3%   { left: 42%;   bottom: 85.8%; opacity: 1; }
+  95%     { left: 46%;   bottom: 85.8%; opacity: 1; }
+  100%    { left: 48%;   bottom: 85.8%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .munieco, .m-cuerpo, .m-brazo-atras, .m-brazo-frente, .m-pierna-atras, .m-pierna-frente { animation: none; }
+}
+
 @media (max-width: 1300px) {
   .tarjetas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
@@ -133,6 +175,7 @@ td a:hover { text-decoration: underline; }
   .busquedas, .busquedas input, .busquedas input#f-codigo { width: 100%; margin-left: 0; }
   .arriba { grid-template-columns: minmax(0, 1fr); }
   .escalon { column-count: 1 !important; }
+  .munieco { width: 8%; min-width: 0; }
   .rango { font-size: 12px; }
   #tabla table { min-width: 680px; }
 }

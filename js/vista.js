@@ -123,6 +123,22 @@ export function pintarSumerce({filas, total, promesas, promedio}, meses) {
 }
 
 // ----------------------------------------------------------------- Página Escalera
+// Muñeco azul que sube la escalera (dibujo tipo boceto: trazo oscuro con relleno azul).
+// Cada extremidad se dibuja dos veces: contorno grueso oscuro y relleno azul encima.
+function munieco() {
+  const trazo = d => `<path d="${d}" class="m-borde"/><path d="${d}" class="m-relleno"/>`;
+  return `<div class="munieco" aria-hidden="true"><svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+    <g class="m-cuerpo">
+      <g class="m-brazo-atras">${trazo("M40 32 L28 44 L20 37")}</g>
+      <g class="m-pierna-atras">${trazo("M36 58 L26 74 L13 79")}</g>
+      ${trazo("M42 28 L36 58")}
+      <g class="m-pierna-frente">${trazo("M37 58 L51 71 L50 90")}</g>
+      <g class="m-brazo-frente">${trazo("M42 32 L55 41 L65 33")}</g>
+      <circle cx="47" cy="15" r="10" class="m-cabeza"/>
+      <path d="M41 11 l9 9 M45 8 l7 7 M40 16 l5 5" class="m-rayas"/>
+    </g></svg></div>`;
+}
+
 export function pintarEscalera({ranking, escalones}) {
   $("e-tabla").innerHTML = `<table><thead><tr><th class="centro">#</th><th>Proceso</th><th class="centro">Indicadores</th><th class="centro">Promedio SUMERCE</th></tr></thead><tbody>${
     ranking.map(r => `<tr><td class="centro">${r.ranking}</td><td>${esc(r.proceso)}</td><td class="centro">${r.indicadores}</td><td class="centro valor">${pct(r.promedio, 2)}</td></tr>`).join("")}</tbody></table>`;
@@ -135,5 +151,5 @@ export function pintarEscalera({ranking, escalones}) {
     html += `<div class="escalon" style="bottom:${nivel * 14.3}%;left:${izq}%;width:${83 - izq}%;background:linear-gradient(90deg,${colores})${columnas}">${textos.join("<br>")}</div>`;
     html += `<div class="rango" style="bottom:${nivel * 14.3 + 5}%">${esc(nombre)}</div>`;
   }
-  $("e-escalera").innerHTML = html + `<div class="trofeo" aria-hidden="true">🏆</div>`;
+  $("e-escalera").innerHTML = html + `<div class="trofeo" aria-hidden="true">🏆</div>` + munieco();
 }
