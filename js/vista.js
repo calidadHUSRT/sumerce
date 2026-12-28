@@ -123,7 +123,7 @@ export function pintarSumerce({filas, total, promesas, promedio}, meses) {
 }
 
 // ----------------------------------------------------------------- Página Escalera
-// Muñeco azul sobre la escalera (dibujo tipo boceto: trazo oscuro con relleno azul).
+// Muñeco azul que sube la escalera (dibujo tipo boceto: trazo oscuro con relleno azul).
 // Cada extremidad se dibuja dos veces: contorno grueso oscuro y relleno azul encima.
 function munieco() {
   const trazo = d => `<path d="${d}" class="m-borde"/><path d="${d}" class="m-relleno"/>`;
