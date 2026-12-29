@@ -126,6 +126,15 @@ td a:hover { text-decoration: underline; }
 .m-pierna-atras, .m-pierna-frente { transform-origin: 36px 58px; }
 .m-brazo-frente, .m-pierna-atras { animation: balanceo .7s ease-in-out infinite; }
 .m-brazo-atras, .m-pierna-frente { animation: balanceo .7s ease-in-out infinite reverse; }
+/* En la cima (83,3 % de la vuelta, junto al trofeo) cambia los brazos que se balancean por
+   dos brazos alzados que celebran. Usa los mismos 12 s que "subir" para ir sincronizado. */
+.m-arriba { opacity: 0; animation: brazos-arriba 12s linear infinite; }
+.m-normal { animation: brazos-normal 12s linear infinite; }
+.m-alza-izq, .m-alza-der { transform-origin: 41px 31px; animation: celebrar .35s ease-in-out infinite alternate; }
+.m-alza-der { animation-direction: alternate-reverse; }
+@keyframes brazos-arriba { 0%, 83.2% { opacity: 0; } 83.3%, 100% { opacity: 1; } }
+@keyframes brazos-normal { 0%, 83.2% { opacity: 1; } 83.3%, 100% { opacity: 0; } }
+@keyframes celebrar { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
 @keyframes balanceo { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
 @keyframes rebote { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
 @keyframes subir {
@@ -150,7 +159,8 @@ td a:hover { text-decoration: underline; }
   100%    { left: 48%;   bottom: 85.8%; opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .munieco, .m-cuerpo, .m-brazo-atras, .m-brazo-frente, .m-pierna-atras, .m-pierna-frente { animation: none; }
+  .munieco, .m-cuerpo, .m-brazo-atras, .m-brazo-frente, .m-pierna-atras, .m-pierna-frente,
+  .m-arriba, .m-normal, .m-alza-izq, .m-alza-der { animation: none; }
 }
 
 @media (max-width: 1300px) {

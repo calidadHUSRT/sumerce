@@ -129,11 +129,15 @@ function munieco() {
   const trazo = d => `<path d="${d}" class="m-borde"/><path d="${d}" class="m-relleno"/>`;
   return `<div class="munieco" aria-hidden="true"><svg viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
     <g class="m-cuerpo">
-      <g class="m-brazo-atras">${trazo("M40 32 L28 44 L20 37")}</g>
+      <g class="m-normal"><g class="m-brazo-atras">${trazo("M40 32 L28 44 L20 37")}</g></g>
       <g class="m-pierna-atras">${trazo("M36 58 L26 74 L13 79")}</g>
       ${trazo("M42 28 L36 58")}
       <g class="m-pierna-frente">${trazo("M37 58 L51 71 L50 90")}</g>
-      <g class="m-brazo-frente">${trazo("M42 32 L55 41 L65 33")}</g>
+      <g class="m-normal"><g class="m-brazo-frente">${trazo("M42 32 L55 41 L65 33")}</g></g>
+      <g class="m-arriba">
+        <g class="m-alza-izq">${trazo("M40 32 L30 20 L25 6")}</g>
+        <g class="m-alza-der">${trazo("M43 32 L58 24 L66 9")}</g>
+      </g>
       <circle cx="47" cy="15" r="10" class="m-cabeza"/>
       <path d="M41 11 l9 9 M45 8 l7 7 M40 16 l5 5" class="m-rayas"/>
     </g></svg></div>`;
